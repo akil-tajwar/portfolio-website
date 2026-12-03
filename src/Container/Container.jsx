@@ -1,27 +1,21 @@
 import React from "react";
-import Banner from "./Components/Banner";
-import AboutMe from "./Components/AboutMe";
-import FollowMe from "./Components/FollowMe";
+import Hero from "./Components/Hero";
+import About from "./Components/About";
+import Skills from "./Components/Skills";
+import Education from "./Components/Education";
+import Services from "./Components/Services";
 import Portfolio from "./Components/Portfolio";
-import ScrollTop from "./Components/ScrollTop";
-import MyServices from "./Components/MyServices";
-import ContactMe from "./Components/ContactMe";
-import MyEducation from "./Components/MyEducation";
+import Contact from "./Components/Contact";
 
-const Container = () => {
-  return (
-    <div>
-      {/* <FollowMe /> */}
-      {/* <ScrollTop /> */}
-      <Banner />
-      <AboutMe />
-      <MyEducation />
-      <MyServices />
-      <Portfolio />
-      {/* <Reviews /> */}
-      <ContactMe />
-    </div>
-  );
-};
-
+const Container = () => (
+  <main>
+    <Hero />
+    <About />
+    <Skills />
+    <Education />
+    <Services />
+    <Portfolio />
+    <Contact />
+  </main>
+);
 export default Container;

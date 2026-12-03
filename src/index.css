@@ -2,97 +2,96 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  --ink: #050507;
+  --brand: #8b5cf6;
+  --brand-soft: #a78bfa;
+  --line: rgba(255, 255, 255, 0.09);
+}
+
+html { scroll-behavior: auto; }
 body {
-  font-family: "Saira", sans-serif;
-  background-color: #181818;
+  font-family: "Inter", system-ui, sans-serif;
+  background-color: var(--ink);
+  color: #f5f3ff;
   overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
 }
+::selection { background: rgba(139, 92, 246, 0.55); color: #fff; }
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-track { background: #050507; }
+::-webkit-scrollbar-thumb { background: #2a1d52; border-radius: 8px; }
+::-webkit-scrollbar-thumb:hover { background: #8b5cf6; }
 
-.primary-color {
-  color: #159e53;
-}
+/* ---------- layout ---------- */
+.wrap { width: min(1180px, 92%); margin-inline: auto; }
+.section { min-height: 100vh; display: flex; align-items: center; padding: 6.2rem 0 3rem; }
+.section-top { align-items: flex-start; }
 
-.primary-bg-color {
-  background-color: #159e53;
+/* ---------- surfaces ---------- */
+.glass {
+  background: rgba(9, 8, 16, 0.66);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--line);
+  border-radius: 18px;
 }
+.glass-hover { transition: border-color .25s, transform .25s, background .25s; }
+.glass-hover:hover { border-color: rgba(167, 139, 250, 0.55); transform: translateY(-3px); background: rgba(14, 11, 28, 0.78); }
 
-.primary-border-color {
-  border-left: #159e53 5px solid;
+/* ---------- type ---------- */
+.eyebrow { font-family: "JetBrains Mono", monospace; font-size: .78rem; letter-spacing: .14em; text-transform: uppercase; color: var(--brand-soft); }
+.gradient-text { background: linear-gradient(120deg, #ffffff 10%, #c4b5fd 55%, #8b5cf6 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.chip {
+  font-family: "JetBrains Mono", monospace; font-size: .78rem;
+  padding: .38rem .7rem; border-radius: 9px;
+  background: rgba(139, 92, 246, 0.1); border: 1px solid rgba(139, 92, 246, 0.28); color: #ddd6fe;
+  transition: all .2s;
 }
+.chip:hover { background: rgba(139, 92, 246, 0.25); border-color: #a78bfa; color: #fff; }
 
-/* for custom button */
-.custom-button {
-  transform: translate(-0%, -0%);
-  background: #242424;
-  text-align: center;
-  transition: 0.5;
-  overflow: hidden;
+/* ---------- buttons ---------- */
+.btn-primary, .btn-ghost {
+  display: inline-flex; align-items: center; justify-content: center; gap: .55rem;
+  font-weight: 600; font-size: .95rem; padding: .8rem 1.4rem; border-radius: 12px;
+  transition: transform .2s, box-shadow .25s, border-color .2s, background .2s; cursor: pointer;
 }
+.btn-primary { background: linear-gradient(135deg, #8b5cf6, #6d28d9); color: #fff; box-shadow: 0 8px 30px -8px rgba(139, 92, 246, .75); }
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 38px -6px rgba(139, 92, 246, .95); }
+.btn-ghost { border: 1px solid rgba(255, 255, 255, .2); color: #fff; background: rgba(255, 255, 255, .03); }
+.btn-ghost:hover { border-color: #a78bfa; background: rgba(139, 92, 246, .14); transform: translateY(-2px); }
 
-.custom-button:before {
-  content: "";
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  width: 0;
-  height: 0;
-  z-index: -1;
-  transition: 1s;
-  border-style: solid;
-  border-color: #159e53;
-  border-width: 100px 150px;
-  transform: rotate(360deg);
-  transform-origin: top left;
+/* ---------- inputs ---------- */
+.field {
+  width: 100%; background: rgba(0, 0, 0, .45); border: 1px solid rgba(255, 255, 255, .1);
+  border-radius: 12px; padding: .85rem 1rem; color: #fff; outline: none; transition: border-color .2s, box-shadow .2s;
+  font-size: .95rem;
 }
+.field::placeholder { color: #6f6a8c; }
+.field:focus { border-color: #8b5cf6; box-shadow: 0 0 0 3px rgba(139, 92, 246, .2); }
 
-.custom-button:hover:before {
-  transform: rotate(40deg);
-  border-width: 47px 150px;
-}
+/* ---------- scroll reveal ---------- */
+.reveal { opacity: 0; transform: translateY(26px); transition: opacity .8s cubic-bezier(.2,.7,.2,1), transform .8s cubic-bezier(.2,.7,.2,1); }
+.reveal[data-in="true"] { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } }
 
-.custom-button:hover {
-  transition: 0.5s;
-  transition-delay: 0.3s;
+/* ================= 3D WORLD BACKGROUND ================= */
+.world-fallback {
+  position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  background: #050507 url("/world-fallback.svg") center / cover no-repeat;
 }
+/* readability layer between the 3D world and your HTML */
+.world-overlay {
+  position: fixed; inset: 0; z-index: 1; pointer-events: none;
+  background:
+    linear-gradient(90deg, rgba(5, 5, 7, .7) 0%, rgba(5, 5, 7, .34) 38%, rgba(5, 5, 7, 0) 70%),
+    radial-gradient(ellipse at 55% 50%, rgba(5, 5, 7, 0) 40%, rgba(5, 5, 7, .7) 100%);
+}
+@media (max-width: 1023px) { .world-overlay { background: rgba(5, 5, 7, .62); } }
 
-/* for portfolio animation */
-.box:hover {
-  transform: perspective(500px) rotateY(15deg);
-  text-shadow: -6px 3px 2px rgba(0, 0, 0, 0.2);
-  /* box-shadow: -2px 0 0 5px rgba(0, 0, 0, 0.2); */
-}
-.box::before {
-  /* content: ''; */
-  /* position: absolute; */
-  width: 100%;
-  height: 100%;
-  left: -100%;
-  transition: 0.5s;
-}
-.box:hover::before {
-  left: 100%;
-}
-
-::-webkit-scrollbar {
-  width: 5px;
-}
-
-::-webkit-scrollbar-thumb {
-  background-color: #159e53;
-  border-radius: 25px;
-}
-
-.active {
-  color: #159e53;
-  font-weight: bold;
-}
-
-.shadow {
-  box-shadow: #0a0a0a 0px 2px 4px 0px, #0a0a0a 0px 2px 16px 0px;
-}
-:hover.shadow2 {
-  box-shadow: #0a0a0a 0px 2px 4px 0px, #0a0a0a 0px 2px 16px 0px;
-}
-.custom-space {
-  right: -1000px;
-}
+/* Lenis */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+.lenis.lenis-stopped { overflow: clip; }
+.lenis.lenis-scrolling iframe { pointer-events: none; }
