@@ -14,8 +14,12 @@
     "@egjs/react-flicking": "^4.10.9",
     "@emailjs/browser": "^3.11.0",
     "@emotion/react": "^11.11.1",
+    "@react-three/drei": "^9.99.7",
+    "@react-three/fiber": "^8.15.19",
     "aos": "^3.0.0-beta.6",
+    "gsap": "^3.12.5",
     "keen-slider": "^6.8.5",
+    "lenis": "^1.1.13",
     "localforage": "^1.10.0",
     "match-sorter": "^6.3.1",
     "react": "^18.2.0",
@@ -28,7 +32,8 @@
     "react-type-animation": "^3.1.0",
     "recharts": "^2.7.1",
     "sort-by": "^1.2.0",
-    "sweetalert2": "^11.7.12"
+    "sweetalert2": "^11.7.12",
+    "three": "^0.160.1"
   },
   "devDependencies": {
     "@types/react": "^18.0.37",
